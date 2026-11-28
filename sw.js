@@ -1,6 +1,6 @@
 /* 대시보드·계산기 오프라인 저장 (현장 수첩은 kit/sw.js 가 따로 맡음) */
-var C = 'fst-root-v2';
-var FILES = ['./', 'index.html', 'inspection-deadline/', 'facility-calc/', 'drawing-checker/sample_result/report.html', 'assets/ds.css', 'assets/ui.js', 'assets/PretendardVariable.woff2', 'assets/demo-poster.webp', 'assets/icon-192.png', 'manifest.webmanifest', 'data.json', 'install.html', 'feedback.html'];
+var C = 'fst-root-v3'; // 2026-11-29 애플 스타일 디자인·화면 테마
+var FILES = ['./', 'index.html', 'inspection-deadline/', 'facility-calc/', 'drawing-checker/sample_result/report.html', 'assets/ds.css', 'assets/ui.js', 'gc.js', 'assets/PretendardVariable.woff2', 'assets/demo-poster.webp', 'assets/icon-192.png', 'manifest.webmanifest', 'data.json', 'install.html', 'feedback.html'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(C).then(function (c) { return Promise.all(FILES.map(function (f) { return c.add(f).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));
 });

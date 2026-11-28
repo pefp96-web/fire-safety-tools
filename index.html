@@ -19,71 +19,101 @@
 <link rel="stylesheet" href="assets/ds.css">
 <script src="gc.js"></script>
 <style>
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
-.brand img{width:28px;height:28px;border-radius:7px}
-.brand b{font-size:var(--fs-lg);letter-spacing:-.02em}
-.hero{text-align:center;padding:var(--s16) var(--s4) var(--s10);max-width:var(--wrap);margin:0 auto}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:var(--fs-sm);font-weight:600;color:var(--brand-text);background:var(--brand-soft);border-radius:var(--r-pill);padding:6px 14px;margin:0 0 var(--s5)}
-.hero h1{font-size:var(--fs-hero);font-weight:800;letter-spacing:-.035em;line-height:1.18;margin:0 auto var(--s5);max-width:15em}
-.hero h1 em{font-style:normal;color:var(--brand-text)}
-.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--text-2);max-width:36em;margin:0 auto var(--s8);line-height:1.6}
-.hero .btns{justify-content:center;margin:0 0 var(--s3)}
-.hero .fine{font-size:var(--fs-sm);color:var(--text-3);margin:0}
+html[data-theme="light"]{--bg:#FFFFFF;--wf:#F5F5F7}
+html[data-theme="dark"],:root{--wf:#1C1C1E}
+html[data-theme="glass"]{--wf:rgba(255,255,255,.10)}
+html[data-theme="light"] :is(.tool,.stat,.box,.frame){background:var(--wf);border-color:transparent;box-shadow:none}
+header.top{padding:0 var(--s4)}
+header.top .wrap{min-height:52px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);min-height:44px;flex:none}
+.brand img{width:26px;height:26px;border-radius:7px}
+.brand b{font-size:17px;letter-spacing:-.02em}
+header.top nav.mid{margin:0 auto;gap:4px}
+header.top nav.mid a{font-size:13px;color:var(--text-2)}
+.cta{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:var(--r-pill);background:var(--g900);color:var(--g0);font-size:13px;font-weight:600;text-decoration:none;flex:none}
+.cta:hover{opacity:.88}
+.hero{text-align:center;padding:clamp(56px,9vw,104px) var(--s5) var(--s10);max-width:var(--wrap);margin:0 auto}
+.eyebrow{font-size:clamp(15px,1.4vw,19px);font-weight:600;color:var(--brand-text);margin:0 0 10px}
+html[data-theme="dark"] .eyebrow{color:var(--accent)}
+.hero h1{font-size:clamp(40px,6.4vw,80px);font-weight:700;letter-spacing:-.045em;line-height:1.06;margin:0 auto 18px;max-width:12em}
+.hero .lead{font-size:clamp(17px,1.9vw,24px);color:var(--text-3);max-width:30em;margin:0 auto 30px;line-height:1.45;letter-spacing:-.015em}
+.hero .btns{justify-content:center;gap:14px;margin:0 0 var(--s3)}
+.hero .btns .btn{min-height:50px;padding:0 26px;font-size:17px;font-weight:500;border-radius:var(--r-pill)}
+.hero .btns .btn.ghost{background:transparent;color:var(--brand-text);border:1px solid currentColor}
+html[data-theme="dark"] .hero .btns .btn.ghost{color:var(--accent)}
+html[data-theme="glass"] .hero .btns .btn.ghost{color:#fff}
+.hero .fine{font-size:var(--fs-sm);color:var(--text-3);margin:6px 0 0}
+.wf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:var(--wrap);margin:0 auto;padding:0 var(--s5) var(--s10)}
+.wf div{background:var(--wf);border:1px solid var(--card-line);border-radius:var(--r-xl);padding:24px;min-height:176px;display:flex;flex-direction:column;justify-content:space-between}
+html[data-theme="light"] .wf div{border-color:transparent}
+.wf span{font-size:14px;color:var(--text-3);line-height:1.45}
+.wf .n{font-size:clamp(34px,3.6vw,44px);font-weight:700;color:var(--text);letter-spacing:-.04em;margin:8px 0;font-variant-numeric:tabular-nums;line-height:1.1}
+.wf .n em{font-style:normal;font-size:16px;color:var(--text-3);font-weight:500;margin-left:3px;letter-spacing:0}
 .demo{max-width:1040px;margin:0 auto;padding:0 var(--s4)}
-.frame{border:1px solid var(--line);border-radius:var(--r-xl);background:var(--surface);box-shadow:var(--shadow-lg);overflow:hidden}
-.frame .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--g100)}
-.frame .bar i{width:10px;height:10px;border-radius:50%;background:var(--g300);display:block}
+.frame{border:1px solid var(--card-line);border-radius:var(--r-xl);background:var(--surface);box-shadow:var(--shadow-lg);overflow:hidden}
+.frame .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#FF5F57;display:block}.frame .bar i:nth-child(2){background:#FEBC2E}.frame .bar i:nth-child(3){background:#28C840}
 .frame .bar span{margin-left:10px;font-size:12px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--g100)}
+.frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .steps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;padding:0;margin:var(--s4) 0 0;font-size:var(--fs-sm);color:var(--text-3)}
-.steps li{padding:4px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface)}
-.band{max-width:var(--wrap);margin:0 auto;padding:var(--s16) var(--s4) 0}
-.band>h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 var(--s2)}
-.band>p.sub{color:var(--text-3);margin:0 0 var(--s6)}
+.steps li{padding:4px 12px;border-radius:var(--r-pill);background:var(--wf)}
+.band{max-width:var(--wrap);margin:0 auto;padding:var(--s16) var(--s5) 0}
+.band>h2{font-size:clamp(28px,3.4vw,44px);font-weight:700;letter-spacing:-.035em;margin:0 0 var(--s2)}
+.band>p.sub{color:var(--text-3);margin:0 0 var(--s6);font-size:17px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s5)}
+.stat{background:var(--surface);border:1px solid var(--card-line);border-radius:var(--r-xl);padding:var(--s5)}
 .stat .lb{font-size:var(--fs-sm);color:var(--text-3)}
-.stat .num{font-size:clamp(28px,3vw,36px);font-weight:800;letter-spacing:-.02em;margin:4px 0;font-variant-numeric:tabular-nums}
+.stat .num{font-size:clamp(28px,3vw,36px);font-weight:700;letter-spacing:-.03em;margin:4px 0;font-variant-numeric:tabular-nums}
 .stat .sub{font-size:var(--fs-xs);color:var(--text-3)}
 .note{font-size:var(--fs-xs);color:var(--text-3);margin:var(--s2) 0 0}
-.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
-.tool{display:flex;flex-direction:column;margin:0;transition:border-color var(--t),box-shadow var(--t)}
-.tool:hover{border-color:var(--g400);box-shadow:var(--shadow-lg)}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.tool{display:flex;flex-direction:column;margin:0;border-radius:var(--r-xl);padding:var(--s6);transition:transform var(--t),box-shadow var(--t)}
+.tool:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .tool .cat{font-size:var(--fs-xs);font-weight:700;color:var(--brand-text);margin:0 0 6px}
-.tool h3{margin:0 0 6px;font-size:var(--fs-lg)}
+html[data-theme="dark"] .tool .cat{color:var(--accent)}
+.tool h3{margin:0 0 6px;font-size:21px;letter-spacing:-.025em}
 .tool .eff{font-size:var(--fs-sm);color:var(--text-2);margin:0 0 var(--s3)}
 .tool ul{margin:0 0 var(--s3);padding-left:18px;font-size:13px;color:var(--text-3)}
 .tool .btns{margin-top:auto}
+.tool .btns .btn{border-radius:var(--r-pill)}
 .tags{margin:0 0 var(--s3)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s6)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.box{background:var(--surface);border:1px solid var(--card-line);border-radius:var(--r-xl);padding:var(--s6)}
 .who ul{margin:8px 0 var(--s4);padding-left:18px}
 .tl{list-style:none;margin:0;padding:0 0 0 2px;border-left:2px solid var(--line)}
 .tl li{position:relative;padding:0 0 12px 14px;font-size:var(--fs-sm)}
 .tl li:before{content:'';position:absolute;left:-6px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--surface);border:2px solid var(--brand)}
 .tl .d{display:block;font-size:var(--fs-xs);color:var(--text-3)}
 .k{font:600 12px var(--font);border:1px solid var(--line-strong);border-radius:4px;padding:1px 5px}
-footer.site{border-top:1px solid var(--line);margin-top:var(--s16)}
-@media (max-width:1000px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.hero{padding-top:var(--s10)}.tools,.two{grid-template-columns:1fr}.hero .btns .btn{flex:1 1 100%}header.top nav a.opt{display:none}}
+footer.site{border-top:.5px solid var(--line-strong);margin-top:var(--s16)}
+@media (max-width:1000px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.stats,.wf{grid-template-columns:repeat(2,1fr)}header.top nav.mid{display:none}}
+@media (max-width:640px){.tools,.two{grid-template-columns:1fr}.wf{gap:10px;padding:0 var(--s4) var(--s8)}.wf div{min-height:150px;padding:18px}.hero .btns .btn{flex:1 1 100%}}
 @media print{.demo,.hero .btns{display:none}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="28" height="28"><b>소방 업무 도구</b></a>
-<nav aria-label="주 메뉴"><a href="#tools">도구</a><a class="opt" href="#demo">시연</a><a class="opt" href="#about">제작자</a><a class="opt" href="https://github.com/pefp96-web/fire-safety-tools">GitHub</a></nav>
+<a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="26" height="26"><b>소방 업무 도구</b></a>
+<nav class="mid" aria-label="주 메뉴"><a href="kit/inspect.html">점검</a><a href="kit/defects.html">지적사항</a><a href="kit/record.html">서류</a><a href="drawing-checker/sample_result/report.html">도면 검토</a><a href="kit/law.html">법령 검색</a><a href="#tools">도구 모음</a></nav>
+<a class="cta" href="kit/" data-gc="open-kit">무료로 시작</a>
 </div></header>
 
 <main id="main" style="max-width:none;padding:0">
 <section class="hero" aria-labelledby="hero-t">
-<p class="eyebrow">소방안전관리자·점검 실무용 · 전부 0원 · 가입 없음</p>
-<h1 id="hero-t">점검부터 보고서까지,<br><em>휴대폰 하나로</em> 끝내는 소방 업무</h1>
-<p class="lead">자체점검 점검표 1,149개 항목, 결과보고서·지적사항 대장·연간 달력 알림을 법령 조문 기준으로 자동 처리합니다. 지하 기계실처럼 통신이 끊겨도 됩니다.</p>
-<div class="btns"><a class="btn lg" href="kit/" data-gc="open-kit">현장 수첩 시작하기</a><a class="btn lg sub" href="#calc">계산기 열기</a></div>
-<p class="fine">설치 없이 바로 · 입력은 이 기기에만 저장 · 크롬·엣지·사파리·삼성인터넷</p>
+<p class="eyebrow">소방안전관리자를 위한 무료 현장 앱</p>
+<h1 id="hero-t">점검부터 보고까지.<br>휴대폰 하나로 끝.</h1>
+<p class="lead">1,149개 점검 항목, 657건 질의회신, 법정 기한 자동 계산.<br>지하 기계실에서도 통신 없이 됩니다.</p>
+<div class="btns"><a class="btn lg" href="kit/" data-gc="open-kit">무료로 시작하기</a><a class="btn lg ghost" id="play-demo" href="assets/demo.mp4" data-gc="open-demo">기능 영상 보기 ›</a></div>
+<p class="fine">설치·가입 없이 바로 · 입력은 이 기기에만 저장 · 크롬·엣지·사파리·삼성인터넷</p>
 </section>
+
+<div class="wf" role="region" aria-label="숫자로 보는 현장 수첩">
+<div><span>자체점검 항목</span><p class="n">1,149<em>개</em></p><span>보유 설비만 골라 ○× 체크</span></div>
+<div><span>소방청 질의회신</span><p class="n">657<em>건</em></p><span>설비·조항별로 바로 찾기</span></div>
+<div><span>현장 기능</span><p class="n">24<em>가지</em></p><span>A4 인쇄·PDF 바로 출력</span></div>
+<div><span>가입·비용</span><p class="n">0<em>원</em></p><span>로그인 없이 이 기기에만 저장</span></div>
+</div>
 
 <section class="demo" id="demo" aria-label="시연 영상">
 <div class="frame">
@@ -248,6 +278,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventLi
 (function(){var v=document.querySelector('.demo video');if(!v)return;var mq=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');if(mq&&mq.matches){v.removeAttribute('autoplay');v.pause();v.setAttribute('controls','');}
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(mq&&mq.matches)return;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.2}).observe(v);}})();
 </script>
+<script>(function(){var a=document.getElementById('play-demo'),v=document.querySelector('.demo video');if(!a||!v)return;a.addEventListener('click',function(e){e.preventDefault();v.setAttribute('controls','');document.getElementById('demo').scrollIntoView({behavior:'smooth',block:'center'});v.muted=false;try{v.currentTime=0;}catch(x){}var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play();});});})();</script>
 <script src="assets/ui.js" defer></script>
 </body>
 </html>
