@@ -43,7 +43,12 @@
 <tr><th>매달·상시</th><td><a href="record.html">업무수행기록표</a> · <a href="logs.html">기록부 10종(훈련·교육, 자위소방대, 외관점검표, 자체점검 기록부, 화재·비화재보, 화기취급, 공사·정비, 피해복구, 홍보, 협의회) + 결재 서명</a> · <a href="alarm-card.html">야간 비화재보 대응 카드</a> · <a href="duty.html">근무·당직표</a> · <a href="calendar.html">연간 달력·알림</a></td></tr>
 <tr><th>자료</th><td><a href="#backup">백업·기기 옮기기</a> · <a href="import.html">엑셀·한글 표 붙여넣기 불러오기</a> · <a href="../install.html">앱 설치(안드로이드·아이폰)</a></td></tr>
 </table>
-</section><section class="card" style="margin-top:14px">
+</section><section class="card" id="theme" style="margin-top:14px">
+<h2>화면 테마</h2>
+<div id="theme-pick"></div>
+<p class="hint">라이트·다크 프로(기본)·글래스 중 고르거나 기기 설정을 따르게 할 수 있습니다. 이 기기에만 저장되고 모든 화면에 바로 적용됩니다.</p>
+</section>
+<section class="card" style="margin-top:14px">
 <h2>건물 정보 (한 번 입력하면 모든 화면이 같이 씁니다)</h2>
 <div class="g3">
 <div><label class="f" for="b-name">상호(건물명)</label><input id="b-name"></div>
@@ -102,6 +107,7 @@
 </main>
 <script>
 (function(){
+  if(window.FSTTheme)FSTTheme.picker(document.getElementById('theme-pick'));
   KIT.glance(document.getElementById('gl'));
   var st=document.getElementById('stamp');st.checked=KIT.stampOn();st.onchange=function(){try{localStorage.setItem('fst-stamp',st.checked?'1':'0');}catch(e){}KIT.toast(st.checked?'사진 도장을 켰습니다':'사진 도장을 껐습니다');};
   document.getElementById('fb-go').href=KIT.feedbackUrl('/kit/');
