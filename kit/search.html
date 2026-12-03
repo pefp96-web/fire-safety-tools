@@ -284,7 +284,7 @@ function paintRec(){Promise.all([KIT.all('defects'),KIT.all('records'),KIT.all('
  var L=[['defects','지적사항 적기','미조치 '+op+'건'],['inspect','자체점검 점검표',''],['record','업무수행기록표','지금까지 '+r[1].length+'건'],['logsfire','비화재보·화재 기록',''],['logsouter','외관점검표(월 1회)',''],['logst28','훈련·교육 결과 기록부',''],['household','아파트 세대 점검표',''],['logs','기록부 전체(10종)','지금까지 '+r[2].length+'건']];
  document.getElementById('recs').innerHTML=L.map(function(x){return '<a href="'+BY[x[0]][2]+'" data-id="'+x[0]+'">'+x[1]+'<span>'+x[2]+' ›</span></a>';}).join('');}).catch(function(){});}
 function paintMore(){if(window.FSTTheme&&!document.getElementById('theme-pick').firstChild)FSTTheme.picker(document.getElementById('theme-pick'));var G={};T.forEach(function(t){(G[t[6]]=G[t[6]]||[]).push(t);});
- document.getElementById('all').innerHTML=['시작 전','점검','계산','기록','매달·상시','출력·공유','자료'].filter(function(g){return G[g];}).map(function(g){return '<div class="grp"><h3>'+g+'</h3><ul class="res">'+G[g].map(function(t){return row(t,[]);}).join('')+'</ul></div>';}).join('')+'<div class="grp"><h3>바깥</h3><ul class="res"><li><a href="https://pefp96-web.github.io/sobang-docs/" target="_blank" rel="noopener"><b>소방계획서 자동 생성기</b><small>다른 사이트로 열림</small></a></li></ul></div>';}
+ document.getElementById('all').innerHTML=['시작 전','점검','계산','기록','매달·상시','출력·공유','자료'].filter(function(g){return G[g];}).map(function(g){return '<div class="grp"><h3>'+g+'</h3><ul class="res">'+G[g].map(function(t){return row(t,[]);}).join('')+'</ul></div>';}).join('');}
 var h0=(location.hash||'').slice(1);
 var q0=new URLSearchParams(location.search).get('q');
 if(['s','today','rec','more'].indexOf(h0)>-1){show(h0);if(h0==='s')setTimeout(function(){inp.focus();},60);}
