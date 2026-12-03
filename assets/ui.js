@@ -35,7 +35,6 @@
     ['자체점검 서류 기한 계산기', 'inspection-deadline/', '계산기'],
     ['소화기·감지기 수량 계산기', 'facility-calc/', '계산기'],
     ['소방도면 검토 결과', 'drawing-checker/sample_result/report.html', '도면'],
-    ['소방계획서 자동 생성기', 'https://pefp96-web.github.io/sobang-docs/', '외부'],
     ['이 화면 인쇄(A4)', '#print', '동작'],
     ['맨 위로', '#top', '동작']
   ];
